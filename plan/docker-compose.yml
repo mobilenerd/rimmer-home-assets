@@ -1,0 +1,16 @@
+# Example for Unraid (Compose Manager plugin) or any Docker host.
+services:
+  tic-plan:
+    build: .
+    container_name: tic-plan
+    restart: unless-stopped
+    ports:
+      - "8095:8080"            # LAN only: do not forward this port on the router
+    volumes:
+      - /mnt/user/appdata/tic-plan:/data
+    environment:
+      NEXTCLOUD_URL: https://team.ticadeedoodah.co.uk
+      PLAN_ADMINS: barry        # Nextcloud usernames, comma separated
+      PLAN_VIEWERS: coach       # read-only (TIC Coach)
+      # PLAN_ALLOWED: barry,coach,member1,member2,member3,member4   # optional: only these may sign in
+      TZ: Europe/London

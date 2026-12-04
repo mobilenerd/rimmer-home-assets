@@ -1,0 +1,9 @@
+{
+  "name": "tic-plan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TIC to-do list that generates a Gantt chart, served at ticadeedoodah.co.uk/plan",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --no-warnings server.js" }
+}
