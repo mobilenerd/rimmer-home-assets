@@ -1,0 +1,3 @@
+{ "name": "TIC Plan", "short_name": "TIC Plan", "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#0c2340", "theme_color": "#0c2340",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c2340">
+<title>TIC Plan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="card login-card">
+    <h1>TIC Plan</h1>
+    <p class="muted">Sign in with your team.ticadeedoodah.co.uk (Nextcloud) username and password.</p>
+    <label>Username<input name="username" autocomplete="username" autocapitalize="none" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="error" id="loginError" role="alert"></p>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="small muted">If you use two-factor authentication in Nextcloud, create an app password under Personal settings, Security, and use that here.</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand">
+      <strong id="circleName">TIC Plan</strong>
+      <button id="stepPill" class="pill" type="button" title="Current TIC step"></button>
+    </div>
+    <div class="who">
+      <span id="whoName"></span>
+      <button id="logout" class="link" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="tasks" class="active">Tasks</button>
+    <button role="tab" data-view="gantt">Gantt</button>
+    <button role="tab" data-view="score">Scorecard</button>
+  </nav>
+
+  <main>
+    <section id="view-tasks" class="view">
+      <div class="toolbar">
+        <div class="chips" id="filters">
+          <button data-f="all" class="chip active">All</button>
+          <button data-f="open" class="chip">Open</button>
+          <button data-f="mine" class="chip">Mine</button>
+          <button data-f="gates" class="chip">Gates</button>
+        </div>
+      </div>
+      <div id="taskList"></div>
+    </section>
+
+    <section id="view-gantt" class="view" hidden>
+      <div class="toolbar">
+        <div class="chips" id="zoom">
+          <button data-z="week" class="chip active">Weeks</button>
+          <button data-z="month" class="chip">Months</button>
+        </div>
+        <button class="btn" id="printGantt" type="button">Print</button>
+      </div>
+      <div class="legend">
+        <span><i class="sw s-not"></i>Not started</span><span><i class="sw s-prog"></i>In progress</span>
+        <span><i class="sw s-block"></i>Blocked</span><span><i class="sw s-done"></i>Done</span>
+        <span><i class="sw dia"></i>Gate / milestone</span><span><i class="sw today"></i>Today</span>
+      </div>
+      <div id="gantt" class="gantt"></div>
+      <p class="small muted" id="undated"></p>
+    </section>
+
+    <section id="view-score" class="view" hidden>
+      <p class="muted">How the plan covers the Circle Evaluation Form. Each criterion scores 1 to 5 points times its weighting; 135 maximum. Coverage shows how much evidence the circle is building, not a predicted score.</p>
+      <div id="scorecard"></div>
+      <h2>Member contribution</h2>
+      <p class="muted">Judges look for evidence of each member's contribution (Circle Assessment and Teamwork). Record owners and contributors on every task.</p>
+      <div id="contrib"></div>
+    </section>
+  </main>
+
+  <button id="addBtn" class="fab" type="button" aria-label="Add task">+</button>
+</div>
+
+<dialog id="editor">
+  <form id="taskForm" method="dialog">
+    <h2 id="editorTitle">Task</h2>
+    <label>Task<input name="title" required maxlength="200"></label>
+    <div class="row">
+      <label>TIC step<select name="step" id="fStep"></select></label>
+      <label>Status<select name="status" id="fStatus"></select></label>
+    </div>
+    <label>Evaluation criterion<select name="criterion" id="fCriterion"></select></label>
+    <p class="small muted" id="criterionHelp"></p>
+    <div class="row">
+      <label>Owner<input name="owner" list="people" maxlength="80"></label>
+      <label>Contributors<input name="contributors" list="people" maxlength="300" placeholder="Names, comma separated"></label>
+    </div>
+    <div class="row">
+      <label>Start<input name="start" type="date"></label>
+      <label>Due<input name="due" type="date"></label>
+    </div>
+    <label class="check"><input name="milestone" type="checkbox"> Gate submission or milestone</label>
+    <label>Evidence<input name="evidence" maxlength="1000" placeholder="Nextcloud link to photo, data or form"></label>
+    <label>Notes<textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+    <p class="small muted" id="editedBy"></p>
+    <p class="error" id="formError" role="alert"></p>
+    <div class="actions">
+      <button class="btn danger" id="deleteBtn" type="button">Delete</button>
+      <span class="spacer"></span>
+      <button class="btn" value="cancel" formnovalidate type="submit">Cancel</button>
+      <button class="btn primary" id="saveBtn" value="save" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="stepDialog">
+  <form method="dialog">
+    <h2>Current TIC step</h2>
+    <select id="stepSelect"></select>
+    <div class="actions"><span class="spacer"></span>
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<datalist id="people"></datalist>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
